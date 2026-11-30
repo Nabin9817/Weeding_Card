@@ -1,0 +1,6 @@
+{
+  "name": "Manish & Kajol — Wedding Invitation",
+  "description": "Interactive Maithili wedding invitation for मनीष यादव & Kajol Yadav in Janakpur, Nepal on 14 February 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

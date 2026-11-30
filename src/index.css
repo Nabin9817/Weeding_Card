@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', 'Noto Serif Devanagari', Georgia, serif;
+    --font-body: 'Montserrat', 'Noto Serif Devanagari', system-ui, sans-serif;
+    --wine: #6e1f2f;
+    --wine-deep: #4a121e;
+    --gold: #c9a24d;
+    --gold-light: #e8cf90;
+    --ivory: #fbf4f0;
+    --blush: #f6e7e2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #fbf4f0;
+    color: #3a151d;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fbf4f0;
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Fine ivory/blush paper texture using subtle radial gradients (GPU-friendly, zero large SVG filter repaint) */
+.paper-texture {
+  background-color: #fbf4f0;
+  background-image:
+    radial-gradient(at 18% 12%, rgba(235, 206, 198, 0.45) 0px, transparent 55%),
+    radial-gradient(at 84% 28%, rgba(244, 224, 200, 0.38) 0px, transparent 52%),
+    radial-gradient(at 22% 62%, rgba(238, 208, 202, 0.35) 0px, transparent 55%),
+    radial-gradient(at 78% 85%, rgba(236, 212, 185, 0.32) 0px, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(110, 31, 47, 0.012) 0px,
+      rgba(110, 31, 47, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Velvet cover texture */
+.velvet-texture {
+  background-color: #6e1f2f;
+  background-image:
+    radial-gradient(circle at 28% 22%, rgba(162, 54, 77, 0.48) 0%, transparent 55%),
+    radial-gradient(circle at 75% 78%, rgba(56, 11, 22, 0.65) 0%, transparent 60%),
+    linear-gradient(135deg, #7f2538 0%, #6e1f2f 45%, #4a111d 100%);
+}
+
+/* Metallic champagne gold gradient text & shimmer */
+.gold-foil-text {
+  background: linear-gradient(135deg, #b88a32 0%, #f1d997 38%, #c9a24d 68%, #f4e1ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Compositor-only animations — kept active regardless of system reduced motion as requested */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1) translate3d(-1%, -1.5%, 0);
+  }
+  100% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.5deg) translate3d(0, 2px, 0);
+  }
+}
+
+@keyframes marigoldSwing {
+  0%, 100% {
+    transform: rotate(calc(-2.2deg + var(--scroll-swing, 0deg))) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(calc(2.2deg + var(--scroll-swing, 0deg))) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes roseBloom {
+  0%, 100% {
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+  50% {
+    transform: scale3d(1.045, 1.045, 1) rotate(2deg);
+  }
+}
+
+@keyframes floatSparkle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.15);
+    opacity: 0.78;
+  }
+}
+
+@keyframes fingerCue {
+  0% {
+    transform: translate3d(0, -4px, 0) scale(0.95);
+    opacity: 0.2;
+  }
+  30% {
+    transform: translate3d(0, 0px, 0) scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, 26px, 0) scale(0.96);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 32px, 0) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale3d(1, 1, 1) rotate(-2deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale3d(1.08, 1.15, 1) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes pinPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.08);
+  }
+}
+
+@keyframes letterBlurIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-marigold-swing {
+  transform-origin: top center;
+  animation: marigoldSwing 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-rose-bloom {
+  animation: roseBloom 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-sparkle {
+  animation: floatSparkle 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-finger-cue {
+  animation: fingerCue 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scroll-bounce {
+  animation: scrollBounce 2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-flame {
+  transform-origin: bottom center;
+  animation: flameFlicker 1.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-route-dash {
+  animation: routeDash 2.4s linear infinite;
+}
+
+.animate-pin-pulse {
+  animation: pinPulse 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.paused-anim,
+.paused-anim * {
+  animation-play-state: paused !important;
+}
+
+/* Perspective helpers for 3D Book & Carousels */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
