@@ -21,9 +21,9 @@ export interface StoryPhoto {
 
 export const WEDDING_INFO = {
   groomName: 'मनीष यादव',
-  groomParents: 'बिकरु यादव & xyz',
+  groomParents: 'बिकरु यादव & सुनीता देवी',
   brideName: 'Kajol Yadav',
-  brideParents: 'Abc & def',
+  brideParents: 'राजा राम यादव & रमिला यादव',
   closingLine: 'With love, the Yadav families',
   maithiliClosingLine: 'सस्नेह, समस्त यादव परिवार',
   dateLabel: 'Sunday, 14 February 2027',
